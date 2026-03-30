@@ -43,7 +43,8 @@ class ExtJsModelWriterTest {
                     fields: [
                         { name: "id", type: "string" },
                     ],
-                });""";
+                });
+                """;
         assertEquals(expected, result);
     }
 
@@ -62,7 +63,8 @@ class ExtJsModelWriterTest {
                     fields: [
                         { name: "orderCreated", type: "date", dateFormat: "c" },
                     ],
-                });""";
+                });
+                """;
         assertEquals(expected, result);
     }
 
@@ -81,7 +83,8 @@ class ExtJsModelWriterTest {
                     fields: [
                         { name: "status", type: "string", readOnly: true },
                     ],
-                });""";
+                });
+                """;
         assertEquals(expected, result);
     }
 
@@ -100,7 +103,8 @@ class ExtJsModelWriterTest {
                     fields: [
                         { name: "name", type: "string", required: true },
                     ],
-                });""";
+                });
+                """;
         assertEquals(expected, result);
     }
 
@@ -119,7 +123,8 @@ class ExtJsModelWriterTest {
                     fields: [
                         { name: "createdAt", type: "date", dateFormat: "c", readOnly: true, required: true },
                     ],
-                });""";
+                });
+                """;
         assertEquals(expected, result);
     }
 
@@ -140,7 +145,8 @@ class ExtJsModelWriterTest {
                         { name: "id", type: "string" },
                         { name: "orderCreated", type: "date", dateFormat: "c" },
                     ],
-                });""";
+                });
+                """;
         assertEquals(expected, result);
     }
 
@@ -164,7 +170,8 @@ class ExtJsModelWriterTest {
                     fields: [
                         { name: "id", type: "string" },
                     ],
-                });""";
+                });
+                """;
         assertEquals(expected, result);
     }
 
@@ -180,7 +187,8 @@ class ExtJsModelWriterTest {
                     extend: "Ext.data.Model",
 
                     fields: [],
-                });""";
+                });
+                """;
         assertEquals(expected, result);
     }
 
@@ -211,7 +219,8 @@ class ExtJsModelWriterTest {
                         { name: "f5", type: "array" },
                         { name: "f6", type: "object" },
                     ],
-                });""";
+                });
+                """;
         assertEquals(expected, result);
     }
 }

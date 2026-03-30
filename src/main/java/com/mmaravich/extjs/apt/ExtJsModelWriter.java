@@ -40,7 +40,7 @@ public class ExtJsModelWriter {
             pw.println("    ],");
         }
 
-        pw.print("});");
+        pw.println("});");
         pw.flush();
 
         if (pw.checkError()) {

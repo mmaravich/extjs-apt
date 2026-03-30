@@ -119,7 +119,8 @@ class ExtJsModelProcessorTest {
                     fields: [
                         { name: "id", type: "string" },
                     ],
-                });""";
+                });
+                """;
         assertEquals(expected, generated);
     }
 
@@ -163,7 +164,8 @@ class ExtJsModelProcessorTest {
                         { name: "id", type: "string" },
                         { name: "orderCreated", type: "date", dateFormat: "c" },
                     ],
-                });""";
+                });
+                """;
         assertEquals(expected, generated);
     }
 
@@ -202,7 +204,8 @@ class ExtJsModelProcessorTest {
                     fields: [
                         { name: "name", type: "string", readOnly: true, required: true },
                     ],
-                });""";
+                });
+                """;
         assertEquals(expected, generated);
     }
 
@@ -240,7 +243,8 @@ class ExtJsModelProcessorTest {
                     extend: "App.Base",
 
                     fields: [],
-                });""";
+                });
+                """;
         assertEquals(expected, generated);
     }
 
@@ -289,7 +293,8 @@ class ExtJsModelProcessorTest {
                     fields: [
                         { name: "id", type: "string" },
                     ],
-                });""";
+                });
+                """;
         assertEquals(expected, generated);
     }
 
@@ -326,7 +331,8 @@ class ExtJsModelProcessorTest {
                     fields: [
                         { name: "name", type: "string" },
                     ],
-                });""";
+                });
+                """;
         assertEquals(expected, generated);
     }
 }
