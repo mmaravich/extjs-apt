@@ -189,11 +189,14 @@ application, set `extjs.outputFolder` to a directory inside your web resources:
 
 **Kotlin DSL:**
 ```kotlin
-tasks.compileJava {
-    options.compilerArgs += listOf(
-        "-Aextjs.outputFolder=${layout.projectDirectory.dir("src/main/webapp/app/model")}"
+tasks.named<JavaCompile>("compileJava") {
+  options.compilerArgs.addAll(
+    listOf(
+      "-Aextjs.outputFolder=${layout.projectDirectory.dir("src/main/frontend/Mat")}"
     )
+  )
 }
+
 ```
 
 **Groovy DSL:**
