@@ -4,13 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What is extjs-apt
 
-`extjs-apt` is an Annotation Processor Tool for generating Sencha ExtJS code from Java annotations.
+`extjs-apt` is an Annotation Processor Tool for generating Sencha ExtJS model JavaScript files
+from annotated Java classes. See `README.md` for user-facing documentation.
 
 ## Usage Guidelines
 
 - **Documentation**: Ensure that all code is well-documented with clear comments and docstrings. Only write documentation if necessary.
 - **Testing**: Include unit tests for each function or class to ensure reliability.
 - **Version Control**: Follow Git best practices for commit messages and branch management.
+
+## Processor options
+
+All annotation processor options are prefixed with `extjs.` (e.g. `extjs.outputFolder`).
+Add new options to `@SupportedOptions` on `ExtJsModelProcessor` and document them in `README.md`.
 
 ## Build system
 
