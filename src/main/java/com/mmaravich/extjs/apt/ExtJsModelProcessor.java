@@ -29,7 +29,7 @@ import javax.tools.StandardLocation;
  * annotated with {@link GenerateExtJsModel}.
  */
 @SupportedAnnotationTypes("com.mmaravich.extjs.apt.GenerateExtJsModel")
-@SupportedOptions("outputFolder")
+@SupportedOptions("extjs.outputFolder")
 @SupportedSourceVersion(SourceVersion.RELEASE_8)
 public class ExtJsModelProcessor extends AbstractProcessor {
 
@@ -82,7 +82,7 @@ public class ExtJsModelProcessor extends AbstractProcessor {
 
         ModelDescriptor descriptor = new ModelDescriptor(modelName, extend, targetFile, fields);
 
-        String outputFolder = processingEnv.getOptions().get("outputFolder");
+        String outputFolder = processingEnv.getOptions().get("extjs.outputFolder");
         if (outputFolder != null && !outputFolder.isEmpty()) {
             Path outputPath = Paths.get(outputFolder).resolve(targetFile);
             Files.createDirectories(outputPath.getParent());

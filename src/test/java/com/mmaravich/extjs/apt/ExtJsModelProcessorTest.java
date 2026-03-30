@@ -56,7 +56,7 @@ class ExtJsModelProcessorTest {
 
     /**
      * Compiles the given Java source string through {@link ExtJsModelProcessor} with additional
-     * compiler options (e.g. {@code -AoutputFolder=...}).
+     * compiler options (e.g. {@code -Aextjs.outputFolder=...}).
      *
      * @return {@code true} if compilation succeeded
      */
@@ -261,7 +261,7 @@ class ExtJsModelProcessorTest {
                 """;
 
         boolean success = compile(source, "TestDataClass", sourceDir, outputDir,
-                List.of("-AoutputFolder=" + customOutputFolder.toAbsolutePath()));
+                List.of("-Aextjs.outputFolder=" + customOutputFolder.toAbsolutePath()));
         assertTrue(success, "Compilation should succeed");
 
         // File must appear in the custom folder, NOT in the standard SOURCE_OUTPUT.
