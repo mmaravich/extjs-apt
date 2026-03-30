@@ -48,7 +48,7 @@ public class ExtJsModelProcessor extends AbstractProcessor {
                                         + ": "
                                         + e.getMessage(),
                                 typeElement);
-                return true;
+                continue;
             }
         }
         return true;

@@ -55,25 +55,24 @@ class ExtJsModelProcessorTest {
         Files.writeString(javaFile, javaSource);
 
         JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
-        StandardJavaFileManager fileManager = compiler.getStandardFileManager(null, null, null);
-        fileManager.setLocation(StandardLocation.SOURCE_OUTPUT, List.of(outputDir.toFile()));
-        fileManager.setLocation(StandardLocation.CLASS_OUTPUT, List.of(outputDir.toFile()));
+        try (StandardJavaFileManager fileManager = compiler.getStandardFileManager(null, null, null)) {
+            fileManager.setLocation(StandardLocation.SOURCE_OUTPUT, List.of(outputDir.toFile()));
+            fileManager.setLocation(StandardLocation.CLASS_OUTPUT, List.of(outputDir.toFile()));
 
-        // Put the project's compiled classes on the classpath so annotation imports resolve.
-        String projectClasspath = classpathFor(GenerateExtJsModel.class);
-        fileManager.setLocation(
-                StandardLocation.CLASS_PATH, List.of(new File(projectClasspath)));
+            // Put the project's compiled classes on the classpath so annotation imports resolve.
+            String projectClasspath = classpathFor(GenerateExtJsModel.class);
+            fileManager.setLocation(
+                    StandardLocation.CLASS_PATH, List.of(new File(projectClasspath)));
 
-        Iterable<? extends JavaFileObject> sources =
-                fileManager.getJavaFileObjects(javaFile.toFile());
+            Iterable<? extends JavaFileObject> sources =
+                    fileManager.getJavaFileObjects(javaFile.toFile());
 
-        JavaCompiler.CompilationTask task =
-                compiler.getTask(null, fileManager, null, null, null, sources);
-        task.setProcessors(List.of(new ExtJsModelProcessor()));
+            JavaCompiler.CompilationTask task =
+                    compiler.getTask(null, fileManager, null, null, null, sources);
+            task.setProcessors(List.of(new ExtJsModelProcessor()));
 
-        boolean result = task.call();
-        fileManager.close();
-        return result;
+            return task.call();
+        }
     }
 
     // -------------------------------------------------------------------------
