@@ -1,1 +1,1 @@
-rootProject.name = "extjs-apt"
+rootProject.name = "apt"

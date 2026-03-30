@@ -30,7 +30,7 @@ publishing {
   repositories {
     maven {
       name = "nexus"
-      url = uri("https://packages.dev.omnizon.network/repository/maven-public/")
+      url = uri("https://packages.dev.omnizon.network/repository/maven-releases/")
       credentials {
         username = providers.gradleProperty("nexusUsername")
             .orElse(providers.environmentVariable("NEXUS_USERNAME"))
