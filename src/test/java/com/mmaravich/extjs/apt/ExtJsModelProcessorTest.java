@@ -111,6 +111,8 @@ class ExtJsModelProcessorTest {
         String generated = Files.readString(outputDir.resolve("TestDataClass.js"));
         String expected =
                 """
+                // This file is auto-generated. Do not edit manually — it will be overwritten.
+
                 Ext.define("SomeApp.model.TestDataModel", {
                     extend: "Ext.data.Model",
 
@@ -152,6 +154,8 @@ class ExtJsModelProcessorTest {
         String generated = Files.readString(outputDir.resolve("TestDataClass.js"));
         String expected =
                 """
+                // This file is auto-generated. Do not edit manually — it will be overwritten.
+
                 Ext.define("SomeApp.model.TestDataModel", {
                     extend: "Ext.data.Model",
 
@@ -190,6 +194,8 @@ class ExtJsModelProcessorTest {
         String generated = Files.readString(outputDir.resolve("FlaggedClass.js"));
         String expected =
                 """
+                // This file is auto-generated. Do not edit manually — it will be overwritten.
+
                 Ext.define("MyModel", {
                     extend: "Ext.data.Model",
 
@@ -228,6 +234,8 @@ class ExtJsModelProcessorTest {
         String generated = Files.readString(generatedFile);
         String expected =
                 """
+                // This file is auto-generated. Do not edit manually — it will be overwritten.
+
                 Ext.define("CustomClass", {
                     extend: "App.Base",
 
@@ -273,6 +281,8 @@ class ExtJsModelProcessorTest {
         String generated = Files.readString(customOutputFolder.resolve("TestDataClass.js"));
         String expected =
                 """
+                // This file is auto-generated. Do not edit manually — it will be overwritten.
+
                 Ext.define("SomeApp.model.TestDataModel", {
                     extend: "Ext.data.Model",
 
@@ -308,6 +318,8 @@ class ExtJsModelProcessorTest {
         String generated = Files.readString(outputDir.resolve("WithStatic.js"));
         String expected =
                 """
+                // This file is auto-generated. Do not edit manually — it will be overwritten.
+
                 Ext.define("MyModel", {
                     extend: "Ext.data.Model",
 

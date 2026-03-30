@@ -23,6 +23,8 @@ public class ExtJsModelWriter {
     public void write(ModelDescriptor model, Writer out) throws IOException {
         var pw = new PrintWriter(out);
 
+        pw.println("// This file is auto-generated. Do not edit manually — it will be overwritten.");
+        pw.println();
         pw.println("Ext.define(\"" + model.modelName() + "\", {");
         pw.println("    extend: \"" + model.extend() + "\",");
         pw.println();

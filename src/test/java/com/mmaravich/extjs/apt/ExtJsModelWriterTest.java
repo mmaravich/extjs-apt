@@ -35,6 +35,8 @@ class ExtJsModelWriterTest {
         var result = write(model("App.model.Foo", List.of(field)));
 
         var expected = """
+                // This file is auto-generated. Do not edit manually — it will be overwritten.
+
                 Ext.define("App.model.Foo", {
                     extend: "Ext.data.Model",
 
@@ -52,6 +54,8 @@ class ExtJsModelWriterTest {
         var result = write(model("App.model.Foo", List.of(field)));
 
         var expected = """
+                // This file is auto-generated. Do not edit manually — it will be overwritten.
+
                 Ext.define("App.model.Foo", {
                     extend: "Ext.data.Model",
 
@@ -69,6 +73,8 @@ class ExtJsModelWriterTest {
         var result = write(model("App.model.Foo", List.of(field)));
 
         var expected = """
+                // This file is auto-generated. Do not edit manually — it will be overwritten.
+
                 Ext.define("App.model.Foo", {
                     extend: "Ext.data.Model",
 
@@ -86,6 +92,8 @@ class ExtJsModelWriterTest {
         var result = write(model("App.model.Foo", List.of(field)));
 
         var expected = """
+                // This file is auto-generated. Do not edit manually — it will be overwritten.
+
                 Ext.define("App.model.Foo", {
                     extend: "Ext.data.Model",
 
@@ -103,6 +111,8 @@ class ExtJsModelWriterTest {
         var result = write(model("App.model.Foo", List.of(field)));
 
         var expected = """
+                // This file is auto-generated. Do not edit manually — it will be overwritten.
+
                 Ext.define("App.model.Foo", {
                     extend: "Ext.data.Model",
 
@@ -121,6 +131,8 @@ class ExtJsModelWriterTest {
         var result = write(model("SomeApp.model.TestDataModel", List.of(idField, dateField)));
 
         var expected = """
+                // This file is auto-generated. Do not edit manually — it will be overwritten.
+
                 Ext.define("SomeApp.model.TestDataModel", {
                     extend: "Ext.data.Model",
 
@@ -144,6 +156,8 @@ class ExtJsModelWriterTest {
         var result = write(model);
 
         var expected = """
+                // This file is auto-generated. Do not edit manually — it will be overwritten.
+
                 Ext.define("App.model.Foo", {
                     extend: "App.model.Base",
 
@@ -160,6 +174,8 @@ class ExtJsModelWriterTest {
         var result = write(model("App.model.Empty", List.of()));
 
         var expected = """
+                // This file is auto-generated. Do not edit manually — it will be overwritten.
+
                 Ext.define("App.model.Empty", {
                     extend: "Ext.data.Model",
 
@@ -182,6 +198,8 @@ class ExtJsModelWriterTest {
         var result = write(model("App.model.Types", fields));
 
         var expected = """
+                // This file is auto-generated. Do not edit manually — it will be overwritten.
+
                 Ext.define("App.model.Types", {
                     extend: "Ext.data.Model",
 
