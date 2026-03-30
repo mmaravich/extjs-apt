@@ -1,8 +1,9 @@
 plugins {
   id("java")
+  id("maven-publish")
 }
 
-group = "com.mmaravich"
+group = "com.mmaravich.extjs"
 version = "1.0.2"
 
 repositories {
@@ -17,4 +18,27 @@ dependencies {
 
 tasks.test {
   useJUnitPlatform()
+}
+
+publishing {
+  publications {
+    create<MavenPublication>("mavenJava") {
+      from(components["java"])
+    }
+  }
+
+  repositories {
+    maven {
+      name = "nexus"
+      url = uri("https://packages.dev.omnizon.network/repository/maven-public/")
+      credentials {
+        username = providers.gradleProperty("nexusUsername")
+            .orElse(providers.environmentVariable("NEXUS_USERNAME"))
+            .get()
+        password = providers.gradleProperty("nexusPassword")
+            .orElse(providers.environmentVariable("NEXUS_PASSWORD"))
+            .get()
+      }
+    }
+  }
 }

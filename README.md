@@ -112,11 +112,31 @@ Options are passed to the Java compiler with the `-A` prefix.
 
 ## Using with Gradle
 
+The processor is published to:
+
+```
+https://packages.dev.omnizon.network/repository/maven-public/
+```
+
+Coordinates: `com.mmaravich.extjs:extjs-apt:<version>`
+
 ### Kotlin DSL (`build.gradle.kts`)
 
 ```kotlin
+repositories {
+    maven {
+        url = uri("https://packages.dev.omnizon.network/repository/maven-public/")
+        credentials {
+            username = providers.gradleProperty("nexusUsername")
+                .orElse(providers.environmentVariable("NEXUS_USERNAME")).get()
+            password = providers.gradleProperty("nexusPassword")
+                .orElse(providers.environmentVariable("NEXUS_PASSWORD")).get()
+        }
+    }
+}
+
 dependencies {
-    annotationProcessor("com.mmaravich:extjs-apt:1.0.0-SNAPSHOT")
+    annotationProcessor("com.mmaravich.extjs:extjs-apt:1.0.2")
 }
 
 tasks.compileJava {
@@ -129,8 +149,18 @@ tasks.compileJava {
 ### Groovy DSL (`build.gradle`)
 
 ```groovy
+repositories {
+    maven {
+        url 'https://packages.dev.omnizon.network/repository/maven-public/'
+        credentials {
+            username = findProperty('nexusUsername') ?: System.getenv('NEXUS_USERNAME')
+            password = findProperty('nexusPassword') ?: System.getenv('NEXUS_PASSWORD')
+        }
+    }
+}
+
 dependencies {
-    annotationProcessor 'com.mmaravich:extjs-apt:1.0.0-SNAPSHOT'
+    annotationProcessor 'com.mmaravich.extjs:extjs-apt:1.0.2'
 }
 
 compileJava {
@@ -140,39 +170,38 @@ compileJava {
 }
 ```
 
-### Using a local JAR
+### Credentials
 
-If you are not publishing to a Maven repository, reference the JAR directly.
+Provide Nexus credentials via `~/.gradle/gradle.properties` (never commit this file):
 
-**Kotlin DSL:**
-```kotlin
-dependencies {
-    annotationProcessor(files("libs/extjs-apt-1.0.0-SNAPSHOT.jar"))
-}
+```properties
+nexusUsername=your-username
+nexusPassword=your-password
 ```
 
-**Groovy DSL:**
-```groovy
-dependencies {
-    annotationProcessor files('libs/extjs-apt-1.0.0-SNAPSHOT.jar')
-}
-```
+Or via environment variables `NEXUS_USERNAME` / `NEXUS_PASSWORD`.
 
 ### Generated file location
 
-Without `extjs.outputFolder`, Gradle places the generated files under `build/generated/sources/annotationProcessor/`. To use them from a web application, set `extjs.outputFolder` to a directory inside your web resources:
+Without `extjs.outputFolder`, Gradle places the generated files under
+`build/generated/sources/annotationProcessor/`. To write directly into your web
+application, set `extjs.outputFolder` to a directory inside your web resources:
 
-```
--Aextjs.outputFolder=src/main/webapp/app/model
-```
-
-or in a `build.gradle.kts`:
-
+**Kotlin DSL:**
 ```kotlin
 tasks.compileJava {
     options.compilerArgs += listOf(
         "-Aextjs.outputFolder=${layout.projectDirectory.dir("src/main/webapp/app/model")}"
     )
+}
+```
+
+**Groovy DSL:**
+```groovy
+compileJava {
+    options.compilerArgs += [
+        "-Aextjs.outputFolder=${projectDir}/src/main/webapp/app/model"
+    ]
 }
 ```
 
@@ -184,10 +213,22 @@ tasks.compileJava {
 ./gradlew build
 ```
 
-The processor JAR is produced at `build/libs/extjs-apt-1.0.0-SNAPSHOT.jar`.
+The processor JAR is produced at `build/libs/extjs-apt-<version>.jar`.
 
 Run the tests:
 
 ```bash
 ./gradlew test
 ```
+
+## Publishing
+
+Publish to the Nexus repository:
+
+```bash
+./gradlew publish
+```
+
+Credentials must be available as `nexusUsername` / `nexusPassword` in
+`~/.gradle/gradle.properties` or as the environment variables `NEXUS_USERNAME` /
+`NEXUS_PASSWORD`.
