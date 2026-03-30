@@ -51,6 +51,17 @@ class ExtJsModelProcessorTest {
      */
     private boolean compile(String javaSource, String className, Path sourceDir, Path outputDir)
             throws Exception {
+        return compile(javaSource, className, sourceDir, outputDir, List.of());
+    }
+
+    /**
+     * Compiles the given Java source string through {@link ExtJsModelProcessor} with additional
+     * compiler options (e.g. {@code -AoutputFolder=...}).
+     *
+     * @return {@code true} if compilation succeeded
+     */
+    private boolean compile(String javaSource, String className, Path sourceDir, Path outputDir,
+            List<String> compilerOptions) throws Exception {
         Path javaFile = sourceDir.resolve(className + ".java");
         Files.writeString(javaFile, javaSource);
 
@@ -68,7 +79,7 @@ class ExtJsModelProcessorTest {
                     fileManager.getJavaFileObjects(javaFile.toFile());
 
             JavaCompiler.CompilationTask task =
-                    compiler.getTask(null, fileManager, null, null, null, sources);
+                    compiler.getTask(null, fileManager, null, compilerOptions, null, sources);
             task.setProcessors(List.of(new ExtJsModelProcessor()));
 
             return task.call();
@@ -228,6 +239,51 @@ class ExtJsModelProcessorTest {
     // -------------------------------------------------------------------------
     // Test 5 — Static fields are ignored
     // -------------------------------------------------------------------------
+
+    // -------------------------------------------------------------------------
+    // Test 6 — outputFolder option: file written to custom folder, not SOURCE_OUTPUT
+    // -------------------------------------------------------------------------
+
+    @Test
+    void outputFolderOption_writesFileToSpecifiedFolder(@TempDir Path tempDir) throws Exception {
+        Path sourceDir = Files.createTempDirectory(tempDir, "src");
+        Path outputDir = Files.createTempDirectory(tempDir, "out");
+        Path customOutputFolder = Files.createTempDirectory(tempDir, "custom");
+
+        String source =
+                """
+                package com.acme;
+                import com.mmaravich.extjs.apt.GenerateExtJsModel;
+                @GenerateExtJsModel(value = "SomeApp.model.TestDataModel")
+                public class TestDataClass {
+                    private String id;
+                }
+                """;
+
+        boolean success = compile(source, "TestDataClass", sourceDir, outputDir,
+                List.of("-AoutputFolder=" + customOutputFolder.toAbsolutePath()));
+        assertTrue(success, "Compilation should succeed");
+
+        // File must appear in the custom folder, NOT in the standard SOURCE_OUTPUT.
+        assertTrue(Files.exists(customOutputFolder.resolve("TestDataClass.js")),
+                "Expected generated file in outputFolder");
+        assertTrue(Files.notExists(outputDir.resolve("TestDataClass.js")),
+                "File must not be written to SOURCE_OUTPUT when outputFolder is set");
+
+        String generated = Files.readString(customOutputFolder.resolve("TestDataClass.js"));
+        String expected =
+                """
+                Ext.define("SomeApp.model.TestDataModel", {
+                    extend: "Ext.data.Model",
+
+                    fields: [
+                        { name: "id", type: "string" },
+                    ],
+                });""";
+        assertEquals(expected, generated);
+    }
+
+
 
     @Test
     void staticFieldsAreIgnored_onlyNonStaticFieldsGenerated(@TempDir Path tempDir)

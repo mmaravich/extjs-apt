@@ -2,12 +2,16 @@ package com.mmaravich.extjs.apt;
 
 import java.io.IOException;
 import java.io.Writer;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import javax.annotation.processing.AbstractProcessor;
 import javax.annotation.processing.RoundEnvironment;
 import javax.annotation.processing.SupportedAnnotationTypes;
+import javax.annotation.processing.SupportedOptions;
 import javax.annotation.processing.SupportedSourceVersion;
 import javax.lang.model.SourceVersion;
 import javax.lang.model.element.AnnotationMirror;
@@ -25,13 +29,15 @@ import javax.tools.StandardLocation;
  * annotated with {@link GenerateExtJsModel}.
  */
 @SupportedAnnotationTypes("com.mmaravich.extjs.apt.GenerateExtJsModel")
-@SupportedSourceVersion(SourceVersion.RELEASE_21)
+@SupportedOptions("outputFolder")
+@SupportedSourceVersion(SourceVersion.RELEASE_8)
 public class ExtJsModelProcessor extends AbstractProcessor {
 
     private final JavaTypeMapper typeMapper = new JavaTypeMapper();
 
     @Override
     public boolean process(Set<? extends TypeElement> annotations, RoundEnvironment roundEnv) {
+      System.out.println("ExtJs APT processing source code...");
         for (Element element : roundEnv.getElementsAnnotatedWith(GenerateExtJsModel.class)) {
             if (!(element instanceof TypeElement typeElement)) {
                 continue;
@@ -51,6 +57,7 @@ public class ExtJsModelProcessor extends AbstractProcessor {
                 continue;
             }
         }
+      System.out.println("ExtJs APT done processing source code.");
         return true;
     }
 
@@ -61,6 +68,8 @@ public class ExtJsModelProcessor extends AbstractProcessor {
         String modelName = annotation.value().isEmpty()
                 ? typeElement.getSimpleName().toString()
                 : annotation.value();
+
+      System.out.println("ExtJs APT processing model: " + modelName);
 
         String extend = annotation.extend();
 
@@ -73,10 +82,20 @@ public class ExtJsModelProcessor extends AbstractProcessor {
 
         ModelDescriptor descriptor = new ModelDescriptor(modelName, extend, targetFile, fields);
 
-        FileObject fileObject =
-                processingEnv.getFiler().createResource(StandardLocation.SOURCE_OUTPUT, "", targetFile);
-        try (Writer writer = fileObject.openWriter()) {
-            new ExtJsModelWriter().write(descriptor, writer);
+        String outputFolder = processingEnv.getOptions().get("outputFolder");
+        if (outputFolder != null && !outputFolder.isEmpty()) {
+            Path outputPath = Paths.get(outputFolder).resolve(targetFile);
+            Files.createDirectories(outputPath.getParent());
+            try (Writer writer = Files.newBufferedWriter(outputPath)) {
+                new ExtJsModelWriter().write(descriptor, writer);
+            }
+        } else {
+            FileObject fileObject = processingEnv
+                    .getFiler()
+                    .createResource(StandardLocation.SOURCE_OUTPUT, "", targetFile);
+            try (Writer writer = fileObject.openWriter()) {
+                new ExtJsModelWriter().write(descriptor, writer);
+            }
         }
     }
 
